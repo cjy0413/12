@@ -1,26 +1,34 @@
 #include <stdio.h>
-#include <string.h> // 문자열(이름)을 바꿀 때 strcpy 함수를 쓰기 위해 필요합니다.
+#include <math.h> // 제곱근(루트)을 구하는 sqrt() 함수를 쓰기 위해 추가합니다.
 
-// 1. 구조체 형식(틀) 정의: 학번, 이름, 학점을 하나로 묶습니다.
-struct student {
-    int ID;          // 학번
-    char name[10];   // 이름
-    double grade;    // 학점
+// 1. x좌표와 y좌표를 하나로 묶는 point 구조체 정의
+struct point {
+    int x;
+    int y;
 };
 
 int main(void) {
-    // 2. 구조체 변수(실체) 선언 및 초기값 설정
-    struct student s1 = {10, "AAA", 4.3};
+    // 2. 두 점 p1, p2 구조체 변수와 계산에 필요한 변수들을 선언합니다.
+    struct point p1, p2;
+    int xdiff, ydiff;
+    double dist;
 
-    // 3. 점(.) 연산자를 이용해 구조체 안의 멤버 변수 값을 변경합니다.
-    s1.ID = 123456;
-    strcpy(s1.name, "Juyeop"); // 문자열은 '=' 대신 strcpy 함수로 복사해서 넣어야 합니다.
-    s1.grade = 4.2;
+    // 3. 점(.) 연산자를 이용해 각 구조체 안의 x, y에 좌표를 입력받습니다.
+    printf("input p1 coordinate (x y) : ");
+    scanf("%d %d", &p1.x, &p1.y);
 
-    // 4. 변경된 학번, 이름, 학점을 각각 출력합니다.
-    printf("ID: %d\n", s1.ID);
-    printf("name: %s\n", s1.name);
-    printf("grade: %f\n", s1.grade);
+    printf("input p2 coordinate (x y) : ");
+    scanf("%d %d", &p2.x, &p2.y);
+
+    // 4. x좌표 차이와 y좌표 차이를 구합니다.
+    xdiff = p2.x - p1.x;
+    ydiff = p2.y - p1.y;
+
+    // 5. 피타고라스 정리를 이용해 거리를 계산합니다 (sqrt는 루트 계산 함수).
+    dist = sqrt(xdiff * xdiff + ydiff * ydiff);
+
+    // 6. 계산된 거리를 출력합니다.
+    printf("distance: %f\n", dist);
 
     return 0;
 }
