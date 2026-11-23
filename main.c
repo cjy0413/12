@@ -1,34 +1,39 @@
 #include <stdio.h>
-#include <math.h> // 제곱근(루트)을 구하는 sqrt() 함수를 쓰기 위해 추가합니다.
+#include "smm_object.h"
 
-// 1. x좌표와 y좌표를 하나로 묶는 point 구조체 정의
-struct point {
-    int x;
-    int y;
-};
+#define BOARDFILEPATH "marbleBoardConfig.txt"
 
 int main(void) {
-    // 2. 두 점 p1, p2 구조체 변수와 계산에 필요한 변수들을 선언합니다.
-    struct point p1, p2;
-    int xdiff, ydiff;
-    double dist;
+    FILE *fp;
+    char name[100];
+    int type, credit, energy;
+    int board_nr = 0;
+    int i;
 
-    // 3. 점(.) 연산자를 이용해 각 구조체 안의 x, y에 좌표를 입력받습니다.
-    printf("input p1 coordinate (x y) : ");
-    scanf("%d %d", &p1.x, &p1.y);
+    fp = fopen(BOARDFILEPATH, "r");
+    if (fp == NULL) {
+        printf("[ERROR] failed to open %s.\n", BOARDFILEPATH);
+        return -1;
+    }
 
-    printf("input p2 coordinate (x y) : ");
-    scanf("%d %d", &p2.x, &p2.y);
+    printf("Reading board component......\n");
+    while (fscanf(fp, "%s %d %d %d", name, &type, &credit, &energy) == 4) {
+        // 구조체 배열에 보드칸 하나씩 생성하여 저장[cite: 82]
+        smmObj_genNode(name, type, credit, energy);
+        board_nr++;
+    }
+    fclose(fp);
+    printf("Total number of board nodes: %i\n\n", board_nr);
 
-    // 4. x좌표 차이와 y좌표 차이를 구합니다.
-    xdiff = p2.x - p1.x;
-    ydiff = p2.y - p1.y;
-
-    // 5. 피타고라스 정리를 이용해 거리를 계산합니다 (sqrt는 루트 계산 함수).
-    dist = sqrt(xdiff * xdiff + ydiff * ydiff);
-
-    // 6. 계산된 거리를 출력합니다.
-    printf("distance: %f\n", dist);
+    // 4. 수정 코드의 검증: 접근 함수들을 이용해 구조체 안의 값을 꺼내 확인합니다[cite: 78, 82].
+    for (i = 0; i < board_nr; i++) {
+        printf("node %2d: %s (%s) - credit:%d, energy:%d\n",
+               i,
+               smmObj_getNodeName(i),
+               smmObj_getTypeName(smmObj_getNodeType(i)),
+               smmObj_getNodeCredit(i),
+               smmObj_getNodeEnergy(i));
+    }
 
     return 0;
 }
